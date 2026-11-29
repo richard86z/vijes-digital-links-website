@@ -5,83 +5,6 @@
   var FEED_URL = 'https://api-v2.appdeploy.ai/app/vijes-ads-manager-y6cp0s/api/billboard/ads';
   var METRICS_URL = 'https://api-v2.appdeploy.ai/app/vijes-ads-manager-y6cp0s/api/billboard/metrics';
 
-  var categories = [
-    ['✦', 'Fashion & Beauty', 'Apparel, personal care and lifestyle brands'],
-    ['⌘', 'Technology', 'Software, devices and digital products'],
-    ['▤', 'Education', 'Schools, learning and training services'],
-    ['⌂', 'Real Estate', 'Property, construction and related services'],
-    ['❖', 'Food & Agriculture', 'Food brands, farming and agribusiness'],
-    ['＋', 'Healthcare', 'Health services and wellness organisations'],
-    ['♫', 'Entertainment', 'Music, media, arts and events'],
-    ['◎', 'Business & Professional Services', 'Agencies, consultants and business support'],
-    ['▣', 'Retail & E-commerce', 'Online stores, products and consumer brands']
-  ];
-
-  function element(tag, className, text) {
-    var node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text !== undefined) node.textContent = text;
-    return node;
-  }
-
-  function youtubeEmbedUrl(value) {
-    if (!value) return '';
-    try {
-      var url = new URL(value);
-      var host = url.hostname.toLowerCase().replace('www.', '');
-      var parts = url.pathname.split('/').filter(Boolean);
-      var id = host === 'youtu.be' ? parts[0] : (url.searchParams.get('v') || (['shorts', 'embed'].indexOf(parts[0]) !== -1 ? parts[1] : ''));
-      if (['youtube.com', 'm.youtube.com', 'youtu.be'].indexOf(host) === -1 || !/^[A-Za-z0-9_-]{11}$/.test(id || '')) return '';
-      return 'https://www.youtube-nocookie.com/embed/' + id;
-    } catch (error) {
-      return '';
-    }
-  }
-
-  function addDirectory() {
-    var intro = document.querySelector('.billboard-intro');
-    if (!intro || document.querySelector('.billboard-marketplace-directory')) return;
-
-    var section = element('section', 'billboard-marketplace-directory');
-    section.setAttribute('aria-labelledby', 'billboard-marketplace-title');
-
-    var heading = element('div', 'billboard-marketplace-heading');
-    var headingCopy = document.createElement('div');
-    headingCopy.appendChild(element('p', 'eyebrow', 'EXPLORE THE BUSINESS DIRECTORY'));
-    var title = element('h2', '', 'Discover by industry.');
-    title.id = 'billboard-marketplace-title';
-    headingCopy.appendChild(title);
-    heading.appendChild(headingCopy);
-    heading.appendChild(element('p', '', 'Explore the sectors represented across the Vijes Billboard marketplace. Approved campaigns appear in the featured listings below as the marketplace grows.'));
-    section.appendChild(heading);
-
-    var regions = element('div', 'billboard-marketplace-regions');
-    regions.appendChild(element('strong', '', 'CAMPAIGN MARKETS ADVERTISERS CAN REQUEST'));
-    ['Worldwide', 'Africa', 'Europe', 'North America', 'South America', 'Middle East', 'Asia-Pacific'].forEach(function (region) {
-      regions.appendChild(element('span', '', region));
-    });
-    section.appendChild(regions);
-
-    var grid = element('div', 'billboard-marketplace-grid');
-    categories.forEach(function (item) {
-      var card = element('article', 'billboard-marketplace-category');
-      var icon = element('span', 'billboard-marketplace-category-icon', item[0]);
-      icon.setAttribute('aria-hidden', 'true');
-      var copy = document.createElement('div');
-      copy.appendChild(element('strong', '', item[1]));
-      copy.appendChild(element('small', '', item[2]));
-      card.appendChild(icon);
-      card.appendChild(copy);
-      grid.appendChild(card);
-    });
-    section.appendChild(grid);
-    section.appendChild(element('p', 'billboard-marketplace-note', 'Market and audience selections are campaign preferences, not a guarantee of reach. Current placements appear on Vijes-owned digital properties; partner-network distribution will be introduced only when confirmed partners and reporting are in place.'));
-    intro.insertAdjacentElement('afterend', section);
-
-    var liveHeading = document.querySelector('#live-ads-title');
-    if (liveHeading) liveHeading.textContent = 'Explore featured campaigns';
-  }
-
   function sendMetric(campaignId, eventName) {
     if (!campaignId) return;
     fetch(METRICS_URL, {
@@ -151,6 +74,12 @@
       details.appendChild(element('span', '', value));
     });
     if (details.childNodes.length) body.appendChild(details);
+
+    if (ad.id) {
+      var detailLink = element('a', 'billboard-live-details-link', 'View campaign details →');
+      detailLink.href = 'billboard-campaign.html?id=' + encodeURIComponent(ad.id);
+      body.appendChild(detailLink);
+    }
 
     if (ad.destinationUrl) {
       var link = element('a', 'billboard-live-action', 'Visit website ↗');
@@ -271,16 +200,6 @@
   }
 
   function init() {
-    var heroLabel = document.querySelector('.billboard-hero .eyebrow');
-    if (heroLabel) heroLabel.textContent = 'VIJES BILLBOARD · GLOBAL ADVERTISING MARKETPLACE';
-
-    var heroCopy = document.querySelector('.billboard-hero-copy>p:not(.eyebrow)');
-    if (heroCopy) {
-      heroCopy.textContent = 'Discover businesses, products, services and campaigns featured on Vijes Billboard. A growing global business-discovery space where brands can showcase what they offer and request reviewed advertising campaigns.';
-    }
-
-    addDirectory();
-
     var feed = document.querySelector('.billboard-live-feed');
     if (feed) loadFeed(feed);
   }
