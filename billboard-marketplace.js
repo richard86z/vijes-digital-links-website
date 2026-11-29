@@ -5,6 +5,29 @@
   var FEED_URL = 'https://api-v2.appdeploy.ai/app/vijes-ads-manager-y6cp0s/api/billboard/ads';
   var METRICS_URL = 'https://api-v2.appdeploy.ai/app/vijes-ads-manager-y6cp0s/api/billboard/metrics';
 
+  function element(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function youtubeEmbedUrl(value) {
+    if (!value) return '';
+    try {
+      var url = new URL(value);
+      var host = url.hostname.toLowerCase().replace('www.', '');
+      var parts = url.pathname.split('/').filter(Boolean);
+      var id = host === 'youtu.be' ? parts[0] :
+        (url.searchParams.get('v') || (['shorts', 'embed'].indexOf(parts[0]) !== -1 ? parts[1] : ''));
+      if (['youtube.com', 'm.youtube.com', 'youtu.be'].indexOf(host) === -1 ||
+          !/^[A-Za-z0-9_-]{11}$/.test(id || '')) return '';
+      return 'https://www.youtube-nocookie.com/embed/' + id;
+    } catch (error) {
+      return '';
+    }
+  }
+
   function sendMetric(campaignId, eventName) {
     if (!campaignId) return;
     fetch(METRICS_URL, {
