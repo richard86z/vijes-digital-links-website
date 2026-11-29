@@ -30,6 +30,21 @@
   var status = document.getElementById('vjc-status');
   var card = document.getElementById('vjc-card');
   function setMeta(selector, value) { var node = document.querySelector(selector); if (node) node.setAttribute('content', value); }
+  function youtubeEmbedUrl(value) {
+    try {
+      var url = new URL(value);
+      var host = url.hostname.toLowerCase().replace('www.', '');
+      var parts = url.pathname.split('/').filter(Boolean);
+      var videoId = host === 'youtu.be'
+        ? parts[0]
+        : (url.searchParams.get('v') || (['shorts', 'embed'].indexOf(parts[0]) !== -1 ? parts[1] : ''));
+      if (['youtube.com', 'm.youtube.com', 'youtu.be'].indexOf(host) === -1 ||
+          !/^[A-Za-z0-9_-]{11}$/.test(videoId || '')) return '';
+      return 'https://www.youtube-nocookie.com/embed/' + videoId;
+    } catch (error) {
+      return '';
+    }
+  }
   function hideUnavailable(message) {
     status.textContent = message;
     var robots = document.querySelector('meta[name="robots"]');
@@ -63,13 +78,31 @@
         var media = document.getElementById('vjc-media');
         if (ad.imageUrl) { var img = document.createElement('img'); img.src = ad.imageUrl; img.alt = (ad.advertiser || 'Advertiser') + ' campaign'; img.className = 'vjc-media'; media.appendChild(img); setMeta('meta[property="og:image"]',ad.imageUrl); }
         else if (ad.videoUrl && ad.videoType === 'youtube') {
-          var frame = document.createElement('iframe');
-          frame.src = ad.videoUrl;
-          frame.title = title + ' video advert';
-          frame.loading = 'lazy'; frame.allowFullscreen = true; frame.className = 'vjc-media';
-          media.appendChild(frame);
+          var embedUrl = youtubeEmbedUrl(ad.videoUrl);
+          if (embedUrl) {
+            var frame = document.createElement('iframe');
+            frame.src = embedUrl;
+            frame.title = title + ' video advert';
+            frame.loading = 'lazy';
+            frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+            frame.allowFullscreen = true;
+            frame.className = 'vjc-media';
+            media.appendChild(frame);
+          } else {
+            var videoLink = document.createElement('a');
+            videoLink.href = ad.videoUrl;
+            videoLink.target = '_blank';
+            videoLink.rel = 'noopener noreferrer sponsored';
+            videoLink.textContent = 'Open advertiser video ↗';
+            media.appendChild(videoLink);
+          }
         } else if (ad.videoUrl) {
-          var video = document.createElement('video'); video.src = ad.videoUrl; video.controls = true; video.playsInline = true; video.className = 'vjc-media'; media.appendChild(video);
+          var video = document.createElement('video');
+          video.src = ad.videoUrl;
+          video.controls = true;
+          video.playsInline = true;
+          video.className = 'vjc-media';
+          media.appendChild(video);
         }
         var destination = document.getElementById('vjc-destination');
         if (ad.destinationUrl) destination.href = ad.destinationUrl;
