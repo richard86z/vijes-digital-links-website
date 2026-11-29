@@ -223,6 +223,7 @@
         '<span class="vjm-product-cat">' + escapeHtml(product.category) + '</span>' +
         '<h3>' + escapeHtml(product.title) + '</h3>' +
         '<span class="vjm-product-location">⌖ ' + escapeHtml(product.city) + ', ' + escapeHtml(product.country) + '</span>' +
+        '<a class="vjm-product-permalink" href="marketplace-product.html?id=' + encodeURIComponent(product.id) + '">Open product page →</a>' +
         '<div class="vjm-product-price"><strong>' + money(product.price, product.currency) + '</strong><span>' + escapeHtml(product.sellerName || 'Vijes seller') + '</span></div>' +
         '<p class="vjm-product-delivery">' + escapeHtml(delivery) + '</p>' +
         '<div class="vjm-product-actions"><button class="vjm-product-view" type="button" data-view="' + escapeHtml(product.id) + '">View details</button>' +
@@ -245,7 +246,17 @@
       const data = await apiRequest('/api/products');
       products = Array.isArray(data.products) ? data.products : [];
       updateLocations();
-      render();
+      const requestedProductId = new URLSearchParams(window.location.search).get('product');
+      const requestedProduct = requestedProductId
+        ? products.find(function (product) { return product.id === requestedProductId; })
+        : null;
+      if (requestedProduct) {
+        locationSelect.value = requestedProduct.country || '';
+        render();
+        showProduct(requestedProduct);
+      } else {
+        render();
+      }
     } catch (error) {
       console.error('Vijes Marketplace feed error:', error);
       showLoadError('We could not load approved listings. Please refresh and try again.');
