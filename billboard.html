@@ -125,6 +125,32 @@
     <p><a href="where-to-advertise-products-online.html">Read our guide to choosing where to advertise your products online →</a></p>
   </section>
 
+  <section class="billboard-marketplace-directory" aria-labelledby="billboard-marketplace-title">
+    <div class="billboard-marketplace-heading">
+      <div>
+        <p class="eyebrow">ADVERTISING CATEGORIES</p>
+        <h2 id="billboard-marketplace-title">Choose an industry for your campaign.</h2>
+      </div>
+      <p>These are the advertising categories and target markets advertisers may request. They are campaign options—not a searchable directory of registered businesses.</p>
+    </div>
+    <div class="billboard-marketplace-regions">
+      <strong>CAMPAIGN MARKETS ADVERTISERS CAN REQUEST</strong>
+      <span>Worldwide</span><span>Africa</span><span>Europe</span><span>North America</span><span>South America</span><span>Middle East</span><span>Asia-Pacific</span>
+    </div>
+    <div class="billboard-marketplace-grid">
+      <article class="billboard-marketplace-category"><span class="billboard-marketplace-category-icon" aria-hidden="true">✦</span><div><strong>Fashion &amp; Beauty</strong><small>Apparel, personal care and lifestyle brands</small></div></article>
+      <article class="billboard-marketplace-category"><span class="billboard-marketplace-category-icon" aria-hidden="true">⌘</span><div><strong>Technology</strong><small>Software, devices and digital products</small></div></article>
+      <article class="billboard-marketplace-category"><span class="billboard-marketplace-category-icon" aria-hidden="true">▤</span><div><strong>Education</strong><small>Schools, learning and training services</small></div></article>
+      <article class="billboard-marketplace-category"><span class="billboard-marketplace-category-icon" aria-hidden="true">⌂</span><div><strong>Real Estate</strong><small>Property, construction and related services</small></div></article>
+      <article class="billboard-marketplace-category"><span class="billboard-marketplace-category-icon" aria-hidden="true">❖</span><div><strong>Food &amp; Agriculture</strong><small>Food brands, farming and agribusiness</small></div></article>
+      <article class="billboard-marketplace-category"><span class="billboard-marketplace-category-icon" aria-hidden="true">＋</span><div><strong>Healthcare</strong><small>Health services and wellness organisations</small></div></article>
+      <article class="billboard-marketplace-category"><span class="billboard-marketplace-category-icon" aria-hidden="true">♫</span><div><strong>Entertainment</strong><small>Music, media, arts and events</small></div></article>
+      <article class="billboard-marketplace-category"><span class="billboard-marketplace-category-icon" aria-hidden="true">◎</span><div><strong>Business &amp; Professional Services</strong><small>Agencies, consultants and business support</small></div></article>
+      <article class="billboard-marketplace-category"><span class="billboard-marketplace-category-icon" aria-hidden="true">▣</span><div><strong>Retail &amp; E-commerce</strong><small>Online stores, products and consumer brands</small></div></article>
+    </div>
+    <p class="billboard-marketplace-note">Target-market selections are advertiser preferences, not a guarantee of audience reach. Only actual approved, paid and currently scheduled campaigns are displayed in the featured campaign area.</p>
+  </section>
+
   <section class="billboard-value" aria-labelledby="billboard-value-title">
     <div class="billboard-value-heading">
       <p class="eyebrow">A CLEAR ADVERTISING PROCESS</p>
@@ -147,6 +173,20 @@
         <p>When a campaign has been approved and scheduled, its advert will appear in this space.</p>
       </div>
     </div>
+  </section>
+
+  <section class="billboard-value billboard-measurement" aria-labelledby="billboard-measurement-title">
+    <div class="billboard-value-heading">
+      <p class="eyebrow">CAMPAIGN MEASUREMENT</p>
+      <h2 id="billboard-measurement-title">Understand the activity your campaign generates.</h2>
+      <p>Vijes records selected interactions on eligible campaign placements so campaign activity can be reviewed in context.</p>
+    </div>
+    <div class="billboard-value-grid">
+      <article class="billboard-value-card"><span>01</span><h3>Observed impressions</h3><p>A campaign card impression is recorded when its placement enters the visible area of the page, subject to browser measurement support.</p></article>
+      <article class="billboard-value-card"><span>02</span><h3>Outbound clicks</h3><p>Clicks on a campaign's destination link can be recorded by the Billboard's click-tracking event.</p></article>
+      <article class="billboard-value-card"><span>03</span><h3>Results in context</h3><p>These are website interaction counts, not guaranteed unique reach, enquiries, purchases or sales. Reporting arrangements are confirmed with each advertiser.</p></article>
+    </div>
+    <p class="billboard-value-note">Measurement depends on browser behaviour, consent settings, network availability and campaign implementation. Vijes does not promise a fixed number of impressions, clicks, leads or sales.</p>
   </section>
 
   <section class="billboard-placements" id="placements">
@@ -258,184 +298,229 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 
 <script>
-(function(){
-  var form=document.getElementById('billboard-enquiry-form');
-  if(!form)return;
-  var feedback=document.getElementById('billboard-form-feedback');
-  var button=form.querySelector('button[type="submit"]');
-  var label=button.querySelector('.billboard-submit-label');
-  var videoInput=form.querySelector('[name="videoFile"]');
-  var videoLink=form.querySelector('[name="videoUrl"]');
-  videoInput.addEventListener('change',function(){
+(function () {
+  'use strict';
+  var form = document.getElementById('billboard-enquiry-form');
+  if (!form) return;
+
+  var feedback = document.getElementById('billboard-form-feedback');
+  var button = form.querySelector('button[type="submit"]');
+  var label = button.querySelector('.billboard-submit-label');
+  var videoInput = form.querySelector('[name="videoFile"]');
+  var videoLink = form.querySelector('[name="videoUrl"]');
+  var API = 'https://api-v2.appdeploy.ai/app/vijes-ads-manager-y6cp0s/api/public/requests';
+
+  videoInput.addEventListener('change', function () {
     delete form.dataset.uploadedVideoPath;
-    if(videoInput.files&&videoInput.files.length)videoLink.value='';
+    if (videoInput.files && videoInput.files.length) videoLink.value = '';
   });
-  videoLink.addEventListener('input',function(){
-    if(videoLink.value.trim()){
-      videoInput.value='';
+
+  videoLink.addEventListener('input', function () {
+    if (videoLink.value.trim()) {
+      videoInput.value = '';
       delete form.dataset.uploadedVideoPath;
     }
   });
-  form.addEventListener('input',function(){delete form.dataset.requestId;});
-  form.addEventListener('change',function(){delete form.dataset.requestId;});
-  var API='https://api-v2.appdeploy.ai/app/vijes-ads-manager-y6cp0s/api/public/requests';
-  function makeRequestId(){
-    if(window.crypto&&window.crypto.randomUUID)return window.crypto.randomUUID().replace(/-/g,'');
-    return 'vijes'+Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
+
+  form.addEventListener('input', function () { delete form.dataset.requestId; });
+  form.addEventListener('change', function () { delete form.dataset.requestId; });
+
+  function makeRequestId() {
+    if (window.crypto && window.crypto.randomUUID) {
+      return window.crypto.randomUUID().replace(/-/g, '');
+    }
+    return 'vijes' + Date.now().toString(36) +
+      Math.random().toString(36).slice(2) +
+      Math.random().toString(36).slice(2);
   }
-  form.addEventListener('submit',async function(event){
+
+  function readBase64(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () {
+        var result = typeof reader.result === 'string' ? reader.result : '';
+        var encoded = result.split(',')[1] || '';
+        if (encoded) resolve(encoded);
+        else reject(new Error('The selected file could not be read.'));
+      };
+      reader.onerror = function () { reject(new Error('The selected file could not be read.')); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function dateAndDurationError(data) {
+    var start = String(data.get('startDate') || '');
+    var end = String(data.get('endDate') || '');
+    var duration = Number(data.get('campaignDuration') || 0);
+    if (!start || !end) return '';
+    var startTime = Date.parse(start + 'T00:00:00Z');
+    var endTime = Date.parse(end + 'T00:00:00Z');
+    if (!Number.isFinite(startTime) || !Number.isFinite(endTime)) {
+      return 'Please check the campaign dates and enter valid dates.';
+    }
+    if (endTime < startTime) return 'The campaign end date cannot be earlier than the start date.';
+    var inclusiveDays = Math.round((endTime - startTime) / 86400000) + 1;
+    if (duration !== inclusiveDays) {
+      return 'The selected dates cover ' + inclusiveDays +
+        ' calendar days inclusive. Please make the campaign duration match, or adjust the dates.';
+    }
+    return '';
+  }
+
+  form.addEventListener('submit', async function (event) {
     event.preventDefault();
-    if(!form.reportValidity())return;
-    var data=new FormData(form);
-    var imageFile=form.querySelector('[name="imageFile"]').files[0];
-    var videoFile=videoInput.files[0];
-    var videoUrl=form.dataset.uploadedVideoPath||String(data.get('videoUrl')||'').trim();
-    var videoType=form.dataset.uploadedVideoPath?'uploaded':(videoUrl?'youtube':'');
-    var uploadedImagePath='';
-    if(imageFile){
-      var allowedTypes=['image/jpeg','image/png','image/webp'];
-      var uploadContentType=String(imageFile.type||'').toLowerCase();
-      if(allowedTypes.indexOf(uploadContentType)===-1){
-        var selectedName=String(imageFile.name||'').toLowerCase();
-        if(/\.jpe?g$/.test(selectedName))uploadContentType='image/jpeg';
-        else if(/\.png$/.test(selectedName))uploadContentType='image/png';
-        else if(/\.webp$/.test(selectedName))uploadContentType='image/webp';
+    if (!form.reportValidity()) return;
+
+    var data = new FormData(form);
+    var scheduleError = dateAndDurationError(data);
+    if (scheduleError) {
+      feedback.className = 'billboard-form-feedback is-error';
+      feedback.textContent = scheduleError;
+      return;
+    }
+
+    var imageFile = form.querySelector('[name="imageFile"]').files[0] || null;
+    var videoFile = videoInput.files[0] || null;
+    var videoUrl = form.dataset.uploadedVideoPath || String(data.get('videoUrl') || '').trim();
+    var videoType = form.dataset.uploadedVideoPath ? 'uploaded' : (videoUrl ? 'youtube' : '');
+    var uploadedImagePath = '';
+    var mediaNotes = [];
+
+    button.disabled = true;
+    label.textContent = 'Preparing your request…';
+
+    if (imageFile) {
+      var allowedImageTypes = ['image/jpeg', 'image/png', 'image/webp'];
+      var imageType = String(imageFile.type || '').toLowerCase();
+      if (!imageType) {
+        var imageName = String(imageFile.name || '').toLowerCase();
+        if (/\.jpe?g$/.test(imageName)) imageType = 'image/jpeg';
+        else if (/\.png$/.test(imageName)) imageType = 'image/png';
+        else if (/\.webp$/.test(imageName)) imageType = 'image/webp';
       }
-      if(allowedTypes.indexOf(uploadContentType)===-1||imageFile.size>4*1024*1024){
-        feedback.className='billboard-form-feedback is-error';
-        feedback.textContent='Choose a JPG, PNG or WebP image no larger than 4 MB.';
-        return;
-      }
-      try{
-        button.disabled=true;
-        label.textContent='Uploading image…';
-        feedback.className='billboard-form-feedback is-pending';
-        feedback.textContent='Uploading your selected image securely. Please keep this page open.';
-        // Send the image using the JSON/base64 format supported by the
-        // Ads Manager API. This matches the existing video upload flow and
-        // avoids raw binary request handling differences across mobile browsers.
-        var imageBase64=await new Promise(function(resolve,reject){
-          var reader=new FileReader();
-          reader.onload=function(){
-            var result=typeof reader.result==='string'?reader.result:'';
-            var encoded=result.split(',')[1]||'';
-            if(encoded)resolve(encoded);else reject(new Error('The selected image could not be read.'));
-          };
-          reader.onerror=function(){reject(new Error('The selected image could not be read.'));
-          };
-          reader.readAsDataURL(imageFile);
-        });
-        var imageResponse=await fetch('https://api-v2.appdeploy.ai/app/vijes-ads-manager-y6cp0s/api/public/ad-image',{
-          method:'POST',
-          mode:'cors',
-          credentials:'omit',
-          headers:{'Content-Type':'application/json','Accept':'application/json'},
-          body:JSON.stringify({contentType:uploadContentType,base64Data:imageBase64})
-        });
-        var imageResult=await imageResponse.json().catch(function(){return {};});
-        if(!imageResponse.ok||!imageResult.path)throw new Error(imageResult.message||imageResult.error||'Image upload failed.');
-        uploadedImagePath=imageResult.path;
-      }catch(uploadError){
-        feedback.className='billboard-form-feedback is-error';
-        feedback.textContent=(uploadError&&uploadError.message?uploadError.message:'Image upload failed.')+' You can retry or remove the image and submit the form.';
-        button.disabled=false;
-        label.textContent='Try submitting again →';
-        return;
+
+      if (allowedImageTypes.indexOf(imageType) === -1 || imageFile.size > 4 * 1024 * 1024) {
+        mediaNotes.push('The selected image could not be attached because it must be JPG, PNG or WebP and no larger than 4 MB.');
+      } else {
+        try {
+          label.textContent = 'Uploading image…';
+          feedback.className = 'billboard-form-feedback is-pending';
+          feedback.textContent = 'Uploading your optional image. Your written request can still be submitted if this upload fails.';
+          var imageBase64 = await readBase64(imageFile);
+          var imageResponse = await fetch('https://api-v2.appdeploy.ai/app/vijes-ads-manager-y6cp0s/api/public/ad-image', {
+            method: 'POST',
+            mode: 'cors',
+            credentials: 'omit',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ contentType: imageType, base64Data: imageBase64 })
+          });
+          var imageResult = await imageResponse.json().catch(function () { return {}; });
+          if (!imageResponse.ok || !imageResult.path) {
+            throw new Error(imageResult.message || imageResult.error || 'Image upload failed.');
+          }
+          uploadedImagePath = imageResult.path;
+        } catch (imageError) {
+          mediaNotes.push('The advertising request was submitted without the optional image because its upload did not complete. The advertiser can send the creative separately after the enquiry is received.');
+        }
       }
     }
-    if(videoFile&&!form.dataset.uploadedVideoPath){
-      var videoContentType=String(videoFile.type||'').toLowerCase();
-      var videoName=String(videoFile.name||'').toLowerCase();
-      if(!videoContentType){
-        if(videoName.endsWith('.mp4'))videoContentType='video/mp4';
-        else if(videoName.endsWith('.webm'))videoContentType='video/webm';
+
+    if (videoFile && !form.dataset.uploadedVideoPath) {
+      var videoTypeValue = String(videoFile.type || '').toLowerCase();
+      var videoName = String(videoFile.name || '').toLowerCase();
+      if (!videoTypeValue) {
+        if (videoName.endsWith('.mp4')) videoTypeValue = 'video/mp4';
+        else if (videoName.endsWith('.webm')) videoTypeValue = 'video/webm';
       }
-      if(['video/mp4','video/webm'].indexOf(videoContentType)===-1||videoFile.size>4*1024*1024){
-        feedback.className='billboard-form-feedback is-error';
-        feedback.textContent='Choose an MP4 or WebM video no larger than 4 MB. For larger videos, paste a YouTube link.';
-        button.disabled=false;
-        label.textContent='Try submitting again →';
-        return;
-      }
-      try{
-        button.disabled=true;
-        label.textContent='Uploading video…';
-        feedback.className='billboard-form-feedback is-pending';
-        feedback.textContent='Uploading your video advert securely. Please keep this page open.';
-        var videoBase64=await new Promise(function(resolve,reject){
-          var reader=new FileReader();
-          reader.onload=function(){
-            var result=typeof reader.result==='string'?reader.result:'';
-            var encoded=result.split(',')[1]||'';
-            if(encoded)resolve(encoded);else reject(new Error('The selected video could not be read.'));
-          };
-          reader.onerror=function(){reject(new Error('The selected video could not be read.'));};
-          reader.readAsDataURL(videoFile);
-        });
-        var videoResponse=await fetch('https://api-v2.appdeploy.ai/app/vijes-ads-manager-y6cp0s/api/public/ad-video',{
-          method:'POST',
-          mode:'cors',
-          credentials:'omit',
-          headers:{'Content-Type':'application/json','Accept':'application/json'},
-          body:JSON.stringify({fileName:videoFile.name,contentType:videoContentType,base64Data:videoBase64})
-        });
-        var videoResult=await videoResponse.json().catch(function(){return {};});
-        if(!videoResponse.ok||!videoResult.path)throw new Error(videoResult.message||videoResult.error||'Video upload failed.');
-        videoUrl=videoResult.path;
-        videoType='uploaded';
-        form.dataset.uploadedVideoPath=videoUrl;
-      }catch(videoError){
-        feedback.className='billboard-form-feedback is-error';
-        feedback.textContent=(videoError&&videoError.message?videoError.message:'Video upload failed.')+' You can retry or remove the video and submit a YouTube link instead.';
-        button.disabled=false;
-        label.textContent='Try submitting again →';
-        return;
+
+      if (['video/mp4', 'video/webm'].indexOf(videoTypeValue) === -1 || videoFile.size > 4 * 1024 * 1024) {
+        mediaNotes.push('The optional video was not attached because it must be MP4 or WebM and no larger than 4 MB. A YouTube link can be sent separately.');
+      } else {
+        try {
+          label.textContent = 'Uploading video…';
+          feedback.className = 'billboard-form-feedback is-pending';
+          feedback.textContent = 'Uploading your optional video. Your written request can still be submitted if this upload fails.';
+          var videoBase64 = await readBase64(videoFile);
+          var videoResponse = await fetch('https://api-v2.appdeploy.ai/app/vijes-ads-manager-y6cp0s/api/public/ad-video', {
+            method: 'POST',
+            mode: 'cors',
+            credentials: 'omit',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ fileName: videoFile.name, contentType: videoTypeValue, base64Data: videoBase64 })
+          });
+          var videoResult = await videoResponse.json().catch(function () { return {}; });
+          if (!videoResponse.ok || !videoResult.path) {
+            throw new Error(videoResult.message || videoResult.error || 'Video upload failed.');
+          }
+          videoUrl = videoResult.path;
+          videoType = 'uploaded';
+          form.dataset.uploadedVideoPath = videoUrl;
+        } catch (videoError) {
+          mediaNotes.push('The advertising request was submitted without the optional video because its upload did not complete. The advertiser can send a public video link or creative separately.');
+        }
       }
     }
-    var phone=String(data.get('phone')||'').trim();
-    var extra=String(data.get('requirements')||'').trim();
-    var requirements='Advertiser phone / WhatsApp: '+phone+(extra?'\nAdditional requirements: '+extra:'');
-    var payload={
-      requestId:form.dataset.requestId||makeRequestId(),
-      advertiser:String(data.get('advertiser')||'').trim(),
-      contactName:String(data.get('contactName')||'').trim(),
-      email:String(data.get('email')||'').trim(),
-      category:String(data.get('category')||''),
-      placement:String(data.get('placement')||''),
-      targetMarket:String(data.get('targetMarket')||''),
-      country:String(data.get('country')||'').trim(),
-      headline:String(data.get('headline')||'').trim(),
-      description:String(data.get('description')||'').trim(),
-      destinationUrl:String(data.get('destinationUrl')||'').trim(),
-      imageUrl:uploadedImagePath||String(data.get('imageUrl')||'').trim(),
-      videoUrl:videoUrl,
-      videoType:videoType,
-      startDate:String(data.get('startDate')||''),
-      endDate:String(data.get('endDate')||''),
-      campaignDuration:String(data.get('campaignDuration')||''),
-      requirements:requirements
+
+    var phone = String(data.get('phone') || '').trim();
+    var extra = String(data.get('requirements') || '').trim();
+    var requirementParts = ['Advertiser phone / WhatsApp: ' + phone];
+    if (extra) requirementParts.push('Additional requirements: ' + extra);
+    mediaNotes.forEach(function (note) { requirementParts.push('Media follow-up: ' + note); });
+
+    var payload = {
+      requestId: form.dataset.requestId || makeRequestId(),
+      advertiser: String(data.get('advertiser') || '').trim(),
+      contactName: String(data.get('contactName') || '').trim(),
+      email: String(data.get('email') || '').trim(),
+      category: String(data.get('category') || ''),
+      placement: String(data.get('placement') || ''),
+      targetMarket: String(data.get('targetMarket') || ''),
+      country: String(data.get('country') || '').trim(),
+      headline: String(data.get('headline') || '').trim(),
+      description: String(data.get('description') || '').trim(),
+      destinationUrl: String(data.get('destinationUrl') || '').trim(),
+      imageUrl: uploadedImagePath || String(data.get('imageUrl') || '').trim(),
+      videoUrl: videoUrl,
+      videoType: videoType,
+      startDate: String(data.get('startDate') || ''),
+      endDate: String(data.get('endDate') || ''),
+      campaignDuration: String(data.get('campaignDuration') || ''),
+      requirements: requirementParts.join('\n')
     };
-    form.dataset.requestId=payload.requestId;
-    button.disabled=true;
-    label.textContent='Submitting your request…';
-    feedback.className='billboard-form-feedback is-pending';
-    feedback.textContent='Please wait while we securely submit your advertising request.';
-    try{
-      var response=await fetch(API,{method:'POST',mode:'cors',credentials:'omit',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});
-      var result=await response.json().catch(function(){return {};});
-      if(!response.ok||!result.ok)throw new Error(result.message||result.error||'We could not submit your request. Please try again.');
-      feedback.className='billboard-form-feedback is-success';
-      feedback.textContent=result.message||'Your advertising request has been received and saved for review.';
+
+    form.dataset.requestId = payload.requestId;
+    label.textContent = 'Submitting your request…';
+    feedback.className = 'billboard-form-feedback is-pending';
+    feedback.textContent = 'Submitting your advertising enquiry. Optional media upload problems will not stop the written request.';
+
+    try {
+      var response = await fetch(API, {
+        method: 'POST',
+        mode: 'cors',
+        credentials: 'omit',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      var result = await response.json().catch(function () { return {}; });
+      if (!response.ok || !result.ok) {
+        throw new Error(result.message || result.error || 'We could not submit your request. Please try again.');
+      }
+
+      feedback.className = 'billboard-form-feedback is-success';
+      feedback.textContent = (result.message || 'Your advertising request has been received and saved for review.') +
+        (mediaNotes.length ? ' Your request was saved without the optional media. Please reply to the confirmation email or contact Vijes to send the creative separately.' : '');
       form.reset();
       delete form.dataset.requestId;
       delete form.dataset.uploadedVideoPath;
-      label.textContent='Request submitted ✓';
-    }catch(error){
-      feedback.className='billboard-form-feedback is-error';
-      feedback.textContent=(error&&error.message?error.message:'Submission failed.')+' Your details remain available in the form. You can retry safely.';
-      label.textContent='Try submitting again →';
-    }finally{
-      button.disabled=false;
+      label.textContent = 'Request submitted ✓';
+    } catch (submitError) {
+      feedback.className = 'billboard-form-feedback is-error';
+      feedback.textContent = (submitError && submitError.message ? submitError.message : 'Submission failed.') +
+        ' Your details remain available in the form. You can retry safely.';
+      label.textContent = 'Try submitting again →';
+    } finally {
+      button.disabled = false;
+      if (label.textContent === 'Try submitting again →') return;
     }
   });
 })();
