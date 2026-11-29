@@ -80,3 +80,8 @@
 .billboard-submit:focus-visible,.billboard-actions a:focus-visible,.billboard-secondary:focus-visible{outline:3px solid #a8b7ff;outline-offset:3px}
 @media(max-width:800px){.billboard-value{padding:58px 6%}.billboard-value-grid{grid-template-columns:1fr}.billboard-value-card{padding:21px}}
 @media(max-width:520px){.billboard-proof span{font-size:9px;padding:8px 10px}.billboard-value-heading h2{letter-spacing:-.7px}}
+
+/* Campaign detail links and measurement section */
+.billboard-live-details-link{display:inline-flex;align-items:center;margin:12px 0 4px;color:#9b742f;font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.billboard-measurement .billboard-value-note{max-width:900px}
+@media(max-width:650px){.billboard-live-details-link{min-height:40px}}
