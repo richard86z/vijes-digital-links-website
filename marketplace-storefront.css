@@ -125,3 +125,10 @@
 .market-trust>div{padding-top:22px;padding-bottom:22px}
 @media(max-width:800px){.market-next-step{grid-template-columns:1fr;padding:54px 6%;gap:24px}.market-next-actions{flex-direction:row;flex-wrap:wrap;align-items:center}}
 @media(max-width:520px){.vjm-country-note{font-size:9px}.market-next-step{padding:45px 6%}.market-next-step h2{font-size:30px}}
+
+/* Search-friendly individual product links and catalogue description */
+.vjm-product-permalink{display:inline-flex;margin:8px 0 2px;color:#8e6d34;font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.vjm-seo-categories{padding:32px 6%;background:#f6f7f9;border-top:1px solid #e7eaf0;border-bottom:1px solid #e7eaf0}
+.vjm-seo-categories-inner{max-width:1180px;margin:0 auto}
+.vjm-seo-categories h2{font:800 clamp(24px,3.4vw,34px)/1.2 Manrope,sans-serif;color:#152943;margin:8px 0 10px}
+.vjm-seo-categories p:last-child{max-width:950px;color:#5e6b80;font-size:14px;line-height:1.85;margin:0}
