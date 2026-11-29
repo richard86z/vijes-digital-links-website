@@ -89,7 +89,7 @@
   }
   if (!id) {
     unavailable('This product link is incomplete. Please browse the current Marketplace catalogue.');
-    throw new Error('Missing marketplace product ID.');
+    return;
   }
   fetch(API, { method: 'GET', mode: 'cors', credentials: 'omit', headers: { 'Accept': 'application/json' }, cache: 'no-store' })
     .then(function (response) {
