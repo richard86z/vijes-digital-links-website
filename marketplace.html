@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore seller-listed products by country, plus digital resources and business services from Vijes Digital Links. Review seller location, delivery terms and payment options before ordering.">
+  <meta name="description" content="Browse approved products from independent sellers, with individual product information pages, seller-country filters and clear Cash on Delivery terms. Explore separate digital resources and business services from Vijes Digital Links.">
   <meta name="author" content="Vijes Digital Links">
   <meta name="theme-color" content="#101b35">
   <link rel="canonical" href="https://vijesdigitallinks.online/marketplace.html">
@@ -80,12 +80,19 @@
   </section>
   <div class="vjm-search-wrap">
     <div class="vjm-search" role="search"><input id="vjm-search" type="search" placeholder="Search products, categories or sellers…" aria-label="Search marketplace"><select id="vjm-location" aria-label="Filter listings by seller country"><option value="">Choose seller country</option></select><button type="button" onclick="document.getElementById('vjm-products').scrollIntoView({behavior:'smooth'})">Search marketplace</button></div>
-    <p class="vjm-country-note">Choose a seller country to filter the catalogue. This is a browsing filter, not automatic verification of your physical location. For Cash on Delivery, the delivery country entered at checkout must match the seller market and product location.</p>
+    <p class="vjm-country-note">Choose a seller country to filter the catalogue. This is a browsing filter and does not verify your physical location. Cash on Delivery is the current checkout method on eligible listings; make sure your delivery country matches the seller and product country before placing an order.</p>
     <div class="vjm-cats" aria-label="Product categories">
       <button class="vjm-cat active" type="button" data-category="All">All products</button><button class="vjm-cat" type="button" data-category="Electronics">Electronics</button><button class="vjm-cat" type="button" data-category="Fashion">Fashion</button><button class="vjm-cat" type="button" data-category="Home & Living">Home & Living</button><button class="vjm-cat" type="button" data-category="Beauty">Beauty</button><button class="vjm-cat" type="button" data-category="Sports">Sports</button><button class="vjm-cat" type="button" data-category="Books & Office">Books & Office</button>
     </div>
   </div>
-  <section class="vjm-listings" id="vjm-products">
+  <section class="vjm-seo-categories" aria-labelledby="vjm-seo-categories-title">
+  <div class="vjm-seo-categories-inner">
+    <p class="vjm-kicker">PRODUCT DISCOVERY</p>
+    <h2 id="vjm-seo-categories-title">Shop across everyday product categories.</h2>
+    <p>Explore approved seller listings in electronics, fashion, home and living, beauty, sports, books and office supplies, food and groceries, automotive products and other eligible categories. Product availability, seller location, delivery coverage, currency and payment terms are shown on each listing and should be checked before an order is placed.</p>
+  </div>
+</section>
+<section class="vjm-listings" id="vjm-products">
     <div class="vjm-list-head"><div><p class="vjm-kicker">SELLER-LISTED PRODUCTS</p><h2>Browse local-market listings</h2><p>Listings are submitted by independent sellers and reviewed before publication. Check the seller location, product details, delivery area and payment method before placing an order.</p></div><div class="vjm-list-tools"><span id="vjm-result-count">Checking approved listings…</span></div></div>
     <div class="vjm-product-grid" id="vjm-products-grid" aria-live="polite"></div>
     <p id="vjm-save-message" class="vjm-form-notice" hidden></p>
