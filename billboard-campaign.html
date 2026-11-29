@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="View an approved advertising campaign featured on Vijes Digital Links Billboard.">
+<meta name="author" content="Vijes Digital Links"><meta name="robots" content="index,follow">
+<link rel="canonical" href="https://vijesdigitallinks.online/billboard-campaign.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Vijes Billboard"><meta property="og:title" content="Featured campaign | Vijes Billboard"><meta property="og:description" content="Review an approved campaign featured on Vijes Digital Links Billboard."><meta property="og:url" content="https://vijesdigitallinks.online/billboard-campaign.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="billboard.css"><title>Featured campaign | Vijes Billboard</title>
+<style>
+.vjc-page{max-width:1050px;margin:auto;padding:54px 6% 80px}.vjc-status{padding:22px;background:#f4f6f9;border-radius:12px;color:#34445a;line-height:1.7}.vjc-card{border:1px solid #e5e9ef;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 14px 40px rgba(12,34,55,.07)}.vjc-media{width:100%;max-height:580px;object-fit:contain;background:#081b2e;display:block}.vjc-copy{padding:clamp(22px,5vw,42px)}.vjc-kicker{color:#b18a44;font:800 11px Manrope,sans-serif;letter-spacing:1.5px}.vjc-copy h1{font:800 clamp(30px,5vw,50px)/1.1 Manrope,sans-serif;color:#142943;margin:12px 0}.vjc-description{font-size:16px;line-height:1.85;color:#5a687c;white-space:pre-line}.vjc-meta{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}.vjc-meta span{background:#f1f4f8;border-radius:20px;padding:7px 12px;font-size:12px;color:#526176}.vjc-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.vjc-actions a{display:inline-flex;align-items:center;justify-content:center}.vjc-note{font-size:12px;line-height:1.7;color:#6b778a;margin-top:22px}
+</style><link rel="stylesheet" href="/vijes-spotlight.css">
+</head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="index.html"><img class="brand-logo" src="logo.svg" alt="Vijes Digital Links logo"><span class="brand-name">VIJES <b>DIGITAL LINKS</b></span></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="billboard.html">Billboard</a><a href="marketplace.html">Marketplace</a><a href="index.html#services">Services</a><a class="nav-cta" href="index.html#contact">Contact</a></nav></header>
+<main id="main" class="vjc-page">
+<p class="vjc-meta"><a href="billboard.html">Vijes Billboard</a> / Featured campaign</p>
+<div id="vjc-status" class="vjc-status" role="status" aria-live="polite">Loading the current approved campaign…</div>
+<article id="vjc-card" class="vjc-card" hidden>
+<div id="vjc-media"></div>
+<div class="vjc-copy"><p class="vjc-kicker">FEATURED ON VIJES BILLBOARD</p><h1 id="vjc-title"></h1><p id="vjc-advertiser"></p><p id="vjc-description" class="vjc-description"></p><div id="vjc-details" class="vjc-meta"></div><div class="vjc-actions"><a id="vjc-destination" class="button button-primary" href="#" target="_blank" rel="noopener noreferrer sponsored">Visit advertiser website →</a><a class="button button-light" href="billboard.html#advertise">Advertise with Vijes</a></div><p class="vjc-note">This page presents an advertiser campaign currently returned by the approved public Billboard feed. The advertiser is responsible for its offer and destination content. Vijes campaign placement does not guarantee sales or outcomes.</p></div>
+</article>
+<p class="vjp-more"><a href="billboard.html">← Back to Vijes Billboard</a></p>
+</main><footer><div class="footer-main"><a class="brand footer-brand" href="index.html"><img class="brand-logo" src="logo.svg" alt="Vijes Digital Links logo"><span>VIJES <b>DIGITAL LINKS</b></span></a><p>Digital growth and business support, wherever you do business.</p></div><div class="footer-links"><a href="index.html">Home</a><a href="billboard.html">Billboard</a><a href="marketplace.html">Marketplace</a><a href="index.html#contact">Contact</a></div><small>© 2026 Vijes Digital Links. All rights reserved.</small></footer>
+<script>
+(function () {
+  'use strict';
+  var API = 'https://api-v2.appdeploy.ai/app/vijes-ads-manager-y6cp0s/api/billboard/ads';
+  var id = new URLSearchParams(window.location.search).get('id') || '';
+  var status = document.getElementById('vjc-status');
+  var card = document.getElementById('vjc-card');
+  function setMeta(selector, value) { var node = document.querySelector(selector); if (node) node.setAttribute('content', value); }
+  function hideUnavailable(message) {
+    status.textContent = message;
+    var robots = document.querySelector('meta[name="robots"]');
+    if (robots) robots.setAttribute('content', 'noindex,follow');
+  }
+  if (!id) { hideUnavailable('This campaign link is incomplete. Browse the Billboard for current approved campaigns.'); }
+  else {
+    fetch(API, { method: 'GET', mode: 'cors', credentials: 'omit', cache: 'no-store', headers: { 'Accept': 'application/json' } })
+      .then(function (response) { if (!response.ok) throw new Error('The campaign feed is temporarily unavailable.'); return response.json(); })
+      .then(function (payload) {
+        var campaigns = Array.isArray(payload.ads) ? payload.ads : [];
+        var ad = campaigns.find(function (item) { return String(item.id) === id; });
+        if (!ad) { hideUnavailable('This campaign is not currently available. It may have ended or been removed from the approved public feed.'); return; }
+        var title = String(ad.headline || 'Featured advertiser campaign');
+        var description = String(ad.description || 'Approved campaign on Vijes Billboard.');
+        var canonical = window.location.origin + window.location.pathname + '?id=' + encodeURIComponent(id);
+        document.title = title + ' | Vijes Billboard';
+        setMeta('meta[name="description"]', description.slice(0,155));
+        setMeta('meta[property="og:title"]', document.title);
+        setMeta('meta[property="og:description"]', description.slice(0,200));
+        setMeta('meta[property="og:url"]', canonical);
+        var canonicalNode = document.querySelector('link[rel="canonical"]');
+        if (canonicalNode) canonicalNode.href = canonical;
+        document.getElementById('vjc-title').textContent = title;
+        document.getElementById('vjc-advertiser').textContent = ad.advertiser || '';
+        document.getElementById('vjc-description').textContent = description;
+        var details = document.getElementById('vjc-details');
+        [ad.category,ad.placement,ad.targetMarket || ad.country].filter(Boolean).forEach(function (value) {
+          var span = document.createElement('span'); span.textContent = value; details.appendChild(span);
+        });
+        var media = document.getElementById('vjc-media');
+        if (ad.imageUrl) { var img = document.createElement('img'); img.src = ad.imageUrl; img.alt = (ad.advertiser || 'Advertiser') + ' campaign'; img.className = 'vjc-media'; media.appendChild(img); setMeta('meta[property="og:image"]',ad.imageUrl); }
+        else if (ad.videoUrl && ad.videoType === 'youtube') {
+          var frame = document.createElement('iframe');
+          frame.src = ad.videoUrl;
+          frame.title = title + ' video advert';
+          frame.loading = 'lazy'; frame.allowFullscreen = true; frame.className = 'vjc-media';
+          media.appendChild(frame);
+        } else if (ad.videoUrl) {
+          var video = document.createElement('video'); video.src = ad.videoUrl; video.controls = true; video.playsInline = true; video.className = 'vjc-media'; media.appendChild(video);
+        }
+        var destination = document.getElementById('vjc-destination');
+        if (ad.destinationUrl) destination.href = ad.destinationUrl;
+        else destination.hidden = true;
+        var schema = { '@context':'https://schema.org','@type':'CreativeWork','name':title,'description':description,'url':canonical,'image':ad.imageUrl || undefined,'publisher':{'@type':'Organization','name':'Vijes Digital Links'} };
+        var script = document.createElement('script'); script.type = 'application/ld+json'; script.textContent = JSON.stringify(schema); document.head.appendChild(script);
+        status.hidden = true; card.hidden = false;
+      })
+      .catch(function (error) { hideUnavailable(error.message || 'We could not load this campaign right now.'); });
+  }
+})();
+</script><script src="/vijes-spotlight.js" defer></script>
+</body></html>
