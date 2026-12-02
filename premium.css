@@ -321,3 +321,32 @@ select:focus-visible, textarea:focus-visible {
   .menu-group { padding-bottom: 8px; border-bottom: 1px solid #eee9df; }
   .menu-group:last-child { border-bottom: 0; }
 }
+
+
+/* Official Vijes social profile links */
+.footer-social { display:flex; flex-direction:column; align-items:flex-start; gap:10px; }
+.footer-social strong { color:#08263d; font:800 11px Manrope,sans-serif; }
+.social-links { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.social-links a {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:34px;
+  height:34px;
+  border:1px solid #e2d8c4;
+  border-radius:50%;
+  background:#08263d;
+  color:#e6c47c;
+  font:800 11px/1 Manrope,sans-serif;
+  text-decoration:none;
+  transition:transform .18s ease, background .18s ease;
+}
+.social-links a:hover,.social-links a:focus-visible {
+  background:#a77b34;
+  color:#fff;
+  transform:translateY(-2px);
+}
+@media (max-width:700px) {
+  .footer-social { gap:9px; }
+  .social-links a { width:36px; height:36px; }
+}
