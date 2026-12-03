@@ -231,3 +231,49 @@
   .site-menu-panel .menu-group { padding-bottom:8px; border-bottom:1px solid #eee9df; }
   .site-menu-panel .menu-group:last-child { border-bottom:0; }
 }
+
+
+/* Editorial transparency notes in Vijes educational resources */
+.editorial-note,
+.resource-editorial-note {
+  margin: 30px 0 18px;
+  padding: 20px 22px;
+  border: 1px solid #e8e1d4;
+  border-left: 3px solid #b48a3d;
+  border-radius: 10px;
+  background: #fbfaf7;
+  color: #596579;
+}
+.editorial-note strong,
+.resource-editorial-note h2 {
+  display: block;
+  margin: 0 0 9px;
+  color: #08263d;
+  font-family: Manrope,sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+}
+.editorial-note p,
+.resource-editorial-note p {
+  margin: 7px 0 0;
+  color: #596579;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.editorial-note a,
+.resource-editorial-note a {
+  color: #936b2e;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.resource-editorial-note {
+  max-width: 1060px;
+  margin: 42px auto 0;
+  padding: 26px 28px;
+}
+.resource-editorial-note .eyebrow { margin-bottom: 9px; }
+.resource-editorial-note h2 { font-size: clamp(21px,3vw,29px); }
+@media(max-width:700px) {
+  .editorial-note,.resource-editorial-note { padding:17px 16px; }
+}
