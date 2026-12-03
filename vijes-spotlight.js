@@ -28,7 +28,12 @@
   }
 
   var path = (window.location.pathname || '/').toLowerCase();
-  if (path.indexOf('billboard.html') !== -1 || path.indexOf('advert-admin') !== -1) return;
+  // Keep editorial guides and case studies focused on publisher content.
+  if (path.indexOf('billboard.html') !== -1 ||
+      path.indexOf('advert-admin') !== -1 ||
+      /(?:-guide|case-study)\.html$/.test(path) ||
+      path.indexOf('marketplace-product.html') !== -1 ||
+      path.indexOf('billboard-campaign.html') !== -1) return;
 
   var isMarketplace = path.indexOf('marketplace.html') !== -1;
   var isResources = path.indexOf('resources.html') !== -1;
