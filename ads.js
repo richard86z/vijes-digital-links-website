@@ -11,6 +11,12 @@
     document.head.appendChild(chatStyles);
   }
 
+  var currentPath = (window.location.pathname || '/').toLowerCase();
+  // Keep long-form editorial pages focused on publisher content and avoid fixed overlays.
+  if (/(?:-guide|case-study)\.html$/.test(currentPath) ||
+      currentPath.indexOf('marketplace-product.html') !== -1 ||
+      currentPath.indexOf('billboard-campaign.html') !== -1) return;
+
   var email = 'vijesdigitallinks@gmail.com';
   var whatsapp = '2347038364520';
   var services = [
