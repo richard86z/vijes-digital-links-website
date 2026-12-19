@@ -23,6 +23,7 @@
   const ordersContent = document.getElementById('vjm-orders-content');
   let products = [];
   let activeCategory = 'All';
+  let visitorLocation = null;
   let cartIds = readStorage(CART_KEY);
   let orderTokens = readStorage(ORDER_KEY);
 
@@ -58,20 +59,74 @@
       Number(value || 0).toLocaleString(undefined, { maximumFractionDigits: 2 });
   }
 
+  function wait(milliseconds) {
+    return new Promise(function (resolve) {
+      window.setTimeout(resolve, milliseconds);
+    });
+  }
+
   async function apiRequest(path, options) {
     const settings = options || {};
-    const response = await fetch(API_ROOT + path, {
-      method: settings.method || 'GET',
-      mode: 'cors',
-      credentials: 'omit',
-      headers: settings.body ? { 'Content-Type': 'application/json' } : undefined,
-      body: settings.body ? JSON.stringify(settings.body) : undefined
-    });
-    const data = await response.json().catch(function () { return {}; });
-    if (!response.ok) {
-      throw new Error(data.message || data.error || 'The Marketplace service could not complete this request.');
+    let lastError;
+
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      try {
+        const response = await fetch(API_ROOT + path, {
+          method: settings.method || 'GET',
+          mode: 'cors',
+          credentials: 'omit',
+          headers: settings.body ? { 'Content-Type': 'application/json' } : undefined,
+          body: settings.body ? JSON.stringify(settings.body) : undefined,
+          signal: AbortSignal.timeout(9000)
+        });
+        const data = await response.json().catch(function () { return {}; });
+
+        if (response.ok) return data;
+
+        const retryable = response.status === 429 || response.status >= 500;
+        lastError = new Error(data.message || data.error || 'The Marketplace service could not complete this request.');
+        if (!retryable || attempt === 2) throw lastError;
+      } catch (error) {
+        lastError = error instanceof Error ? error : new Error('The Marketplace service could not complete this request.');
+        const isRetryable = !(error && typeof error === 'object' && 'status' in error &&
+          Number(error.status) >= 400 && Number(error.status) < 500 && Number(error.status) !== 429);
+        if (!isRetryable || attempt === 2) throw lastError;
+      }
+
+      await wait(500 * (attempt + 1));
     }
-    return data;
+
+    throw lastError || new Error('The Marketplace service could not complete this request.');
+  }
+
+  async function loadVisitorLocation() {
+    const note = root.querySelector('.vjm-country-note');
+    const countryInput = document.getElementById('vjm-buyer-country');
+    const cityInput = document.getElementById('vjm-buyer-city');
+
+    try {
+      const data = await apiRequest('/api/location');
+      visitorLocation = data.location || null;
+      if (!visitorLocation || !visitorLocation.countryCode || !visitorLocation.countryName) {
+        throw new Error('Approximate country information was not returned.');
+      }
+
+      if (countryInput && !countryInput.value) countryInput.value = visitorLocation.countryName;
+      if (cityInput && !cityInput.value && visitorLocation.city) cityInput.value = visitorLocation.city;
+
+      if (note) {
+        note.textContent = 'Approximate network country detected: ' +
+          (visitorLocation.city ? visitorLocation.city + ', ' : '') +
+          visitorLocation.countryName +
+          '. The country selector filters listings; it does not verify physical location. Seller registration and seller account actions are limited to the registered country, and Cash on Delivery is available only for buyers, products and sellers in the same country. This check uses IP-based location, not GPS; VPNs or mobile-network routing may affect accuracy.';
+      }
+    } catch (error) {
+      visitorLocation = null;
+      if (note) {
+        note.textContent = 'The approximate country check is temporarily unavailable. You can still browse and filter listings, but seller registration and Cash on Delivery checkout require a successful location check. Please retry later. No browser GPS location is collected.';
+      }
+      console.warn('Vijes Marketplace country check unavailable:', error);
+    }
   }
 
   function openModal(modal) {
@@ -107,8 +162,8 @@
       modal.innerHTML = '<section style="width:min(620px,100%);max-height:92vh;overflow:auto;background:#fff;color:#15213a;border-radius:20px;padding:clamp(20px,4vw,34px);box-shadow:0 24px 80px rgba(0,0,0,.35)">' +
         '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px"><div><span style="display:inline-block;background:#eef5d7;color:#41540b;padding:6px 10px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:.08em">FREE SELLER REGISTRATION</span><h2 id="vjm-seller-guide-title" style="margin:14px 0 8px;font-size:26px;line-height:1.15">Start selling on Vijes</h2></div><button type="button" data-seller-guide-close aria-label="Close" style="border:0;background:#f0f2f6;border-radius:10px;padding:8px 12px;font-size:20px;cursor:pointer">×</button></div>' +
         '<p style="color:#526078;line-height:1.6;margin:0 0 18px">You are in the right place. Seller registration and your private Seller Centre open in a secure separate page. Your customers will continue shopping and checking out here on the Vijes website.</p>' +
-        '<ol style="padding-left:22px;margin:0 0 20px;color:#26344d;line-height:1.65"><li style="padding:5px 0"><b>Create an account or sign in.</b> Use an email or an available sign-in option on the secure page.</li><li style="padding:5px 0"><b>Complete your seller profile.</b> Add your shop name, seller type, country, city and phone number.</li><li style="padding:5px 0"><b>Add your first product.</b> Upload a clear photo, enter the description, price, currency and delivery details.</li><li style="padding:5px 0"><b>Submit for review.</b> Your listing appears publicly after Vijes approves it.</li></ol>' +
-        '<div style="background:#f5f7fa;border:1px solid #e5e9f0;border-radius:12px;padding:14px;margin-bottom:20px"><b style="display:block;margin-bottom:5px">Before you continue</b><span style="color:#526078;font-size:13px;line-height:1.5">Registration is free. Keep your sign-in details private. Do not pay anyone to create a seller account. Seller Centre currently opens on the AppDeploy secure portal while we work on bringing the seller experience directly onto this website.</span></div>' +
+        '<ol style="padding-left:22px;margin:0 0 20px;color:#26344d;line-height:1.65"><li style="padding:5px 0"><b>Create an account or sign in.</b> Use an available email or social sign-in option.</li><li style="padding:5px 0"><b>Complete your seller profile.</b> Your seller country must match your approximate network country. Enter a phone number in international format, including + and your country calling code.</li><li style="padding:5px 0"><b>Add your first product.</b> Submit products only in the country on your seller profile, with a clear photo, description, price and delivery details.</li><li style="padding:5px 0"><b>Submit for review.</b> Your listing appears publicly only after Vijes approves it.</li></ol>' +
+        '<div style="background:#f5f7fa;border:1px solid #e5e9f0;border-radius:12px;padding:14px;margin-bottom:20px"><b style="display:block;margin-bottom:5px">Country and verification rules</b><span style="color:#526078;font-size:13px;line-height:1.5">The country check uses approximate IP-based location, not GPS, and may be affected by VPNs or mobile-network routing. Seller account management is restricted to the registered country. A phone number is required but is not SMS-verified in this release. Government ID verification is not active. Registration and standard listings are free; do not pay anyone to register you.</span></div>' +
         '<div style="display:flex;flex-wrap:wrap;gap:10px"><a href="' + SELLER_PORTAL_URL + '" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;background:#15213a;color:#fff;text-decoration:none;font-weight:800;padding:13px 18px;border-radius:10px;min-height:46px">Continue to Seller Centre ↗</a><button type="button" data-seller-guide-close style="border:1px solid #d8deea;background:#fff;color:#26344d;font-weight:700;padding:13px 18px;border-radius:10px;cursor:pointer">Maybe later</button></div>' +
         '</section>';
       document.body.appendChild(modal);
@@ -246,6 +301,12 @@
       const data = await apiRequest('/api/products');
       products = Array.isArray(data.products) ? data.products : [];
       updateLocations();
+      if (visitorLocation && !locationSelect.value) {
+        const localMarket = products.find(function (product) {
+          return String(product.country || '').toLowerCase() === visitorLocation.countryName.toLowerCase();
+        });
+        if (localMarket) locationSelect.value = localMarket.country;
+      }
       const requestedProductId = new URLSearchParams(window.location.search).get('product');
       const requestedProduct = requestedProductId
         ? products.find(function (product) { return product.id === requestedProductId; })
@@ -378,14 +439,28 @@
       return String(value || '').trim().toLowerCase().replace(/\s+/g, ' ');
     };
     const selectedMarket = locationSelect.value;
-    const sameCountry = selectedMarket &&
-      countryKey(buyer.country) === countryKey(selectedMarket) &&
+    const normalizedPhone = buyer.phone.replace(/[\\s().-]/g, '');
+    const validPhone = /^\\+[1-9]\\d{7,14}$/.test(normalizedPhone);
+    const sameCountry = visitorLocation &&
+      selectedMarket &&
+      countryKey(buyer.country) === countryKey(visitorLocation.countryName) &&
+      countryKey(selectedMarket) === countryKey(visitorLocation.countryName) &&
       items.every(function (item) {
-        return countryKey(item.country) === countryKey(selectedMarket) &&
-          countryKey(item.sellerCountry || item.country) === countryKey(selectedMarket);
+        return countryKey(item.country) === countryKey(visitorLocation.countryName) &&
+          countryKey(item.sellerCountry || item.country) === countryKey(visitorLocation.countryName);
       });
+    if (!validPhone) {
+      errorNode.textContent = 'Enter your phone number in international format, beginning with + and your country calling code.';
+      errorNode.hidden = false;
+      return;
+    }
+    if (!visitorLocation) {
+      errorNode.textContent = 'We could not verify your approximate network country. Cash on Delivery checkout is paused until the location check works.';
+      errorNode.hidden = false;
+      return;
+    }
     if (!sameCountry) {
-      errorNode.textContent = 'This checkout is for domestic orders only. Select the seller country and enter a delivery address in that same country. Cross-border orders are not supported through this Cash on Delivery checkout.';
+      errorNode.textContent = 'Cash on Delivery is domestic only. Your delivery country, current approximate network country, product country and seller country must all match. Cross-border checkout is not available.';
       errorNode.hidden = false;
       return;
     }
@@ -561,5 +636,6 @@
   searchInput.addEventListener('input', render);
   locationSelect.addEventListener('change', render);
   updateCartCount();
+  loadVisitorLocation();
   loadProducts();
 })();
