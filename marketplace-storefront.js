@@ -83,14 +83,16 @@
 
         if (response.ok) return data;
 
+        const requestError = new Error(data.message || data.error || 'The Marketplace service could not complete this request.');
+        requestError.status = response.status;
         const retryable = response.status === 429 || response.status >= 500;
-        lastError = new Error(data.message || data.error || 'The Marketplace service could not complete this request.');
-        if (!retryable || attempt === 2) throw lastError;
+        if (!retryable || attempt === 2) throw requestError;
+        lastError = requestError;
       } catch (error) {
         lastError = error instanceof Error ? error : new Error('The Marketplace service could not complete this request.');
-        const isRetryable = !(error && typeof error === 'object' && 'status' in error &&
-          Number(error.status) >= 400 && Number(error.status) < 500 && Number(error.status) !== 429);
-        if (!isRetryable || attempt === 2) throw lastError;
+        const status = Number(lastError.status || 0);
+        const clientError = status >= 400 && status < 500 && status !== 429;
+        if (clientError || attempt === 2) throw lastError;
       }
 
       await wait(500 * (attempt + 1));
@@ -439,8 +441,8 @@
       return String(value || '').trim().toLowerCase().replace(/\s+/g, ' ');
     };
     const selectedMarket = locationSelect.value;
-    const normalizedPhone = buyer.phone.replace(/[\\s().-]/g, '');
-    const validPhone = /^\\+[1-9]\\d{7,14}$/.test(normalizedPhone);
+    const normalizedPhone = buyer.phone.replace(/[\s().-]/g, '');
+    const validPhone = /^\+[1-9]\d{7,14}$/.test(normalizedPhone);
     const sameCountry = visitorLocation &&
       selectedMarket &&
       countryKey(buyer.country) === countryKey(visitorLocation.countryName) &&
