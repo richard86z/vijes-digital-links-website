@@ -80,7 +80,7 @@
   </section>
   <div class="vjm-search-wrap">
     <div class="vjm-search" role="search"><input id="vjm-search" type="search" placeholder="Search products, categories or sellers…" aria-label="Search marketplace"><select id="vjm-location" aria-label="Filter listings by seller country"><option value="">Choose seller country</option></select><button type="button" onclick="document.getElementById('vjm-products').scrollIntoView({behavior:'smooth'})">Search marketplace</button></div>
-    <p class="vjm-country-note">Choose a seller country to filter the catalogue. This is a browsing filter and does not verify your physical location. Cash on Delivery is the current checkout method on eligible listings; make sure your delivery country matches the seller and product country before placing an order.</p>
+    <p class="vjm-country-note">The catalogue can be browsed globally and filtered by seller country. An approximate IP-based country check (not GPS) is used for seller registration and Cash on Delivery eligibility. Cash on Delivery is domestic only: your current network country, delivery country, product country and seller country must match. VPNs or mobile-network routing may affect location accuracy.</p>
     <div class="vjm-cats" aria-label="Product categories">
       <button class="vjm-cat active" type="button" data-category="All">All products</button><button class="vjm-cat" type="button" data-category="Electronics">Electronics</button><button class="vjm-cat" type="button" data-category="Fashion">Fashion</button><button class="vjm-cat" type="button" data-category="Home & Living">Home & Living</button><button class="vjm-cat" type="button" data-category="Beauty">Beauty</button><button class="vjm-cat" type="button" data-category="Sports">Sports</button><button class="vjm-cat" type="button" data-category="Books & Office">Books & Office</button>
     </div>
@@ -131,13 +131,13 @@
       <form id="vjm-checkout-form" class="vjm-seller-form">
         <div class="vjm-field"><label for="vjm-buyer-name">Full name *</label><input id="vjm-buyer-name" name="name" required maxlength="100" autocomplete="name"></div>
         <div class="vjm-field"><label for="vjm-buyer-email">Email address *</label><input id="vjm-buyer-email" name="email" type="email" required maxlength="180" autocomplete="email"></div>
-        <div class="vjm-field"><label for="vjm-buyer-phone">Phone number *</label><input id="vjm-buyer-phone" name="phone" type="tel" required maxlength="40" autocomplete="tel"></div>
+        <div class="vjm-field"><label for="vjm-buyer-phone">Phone number *</label><input id="vjm-buyer-phone" name="phone" type="tel" required maxlength="40" autocomplete="tel" placeholder="+234..."><small>Enter international format beginning with + and your country calling code. This release does not verify phone ownership by SMS.</small></div>
         <div class="vjm-field"><label for="vjm-buyer-country">Country *</label><input id="vjm-buyer-country" name="country" required maxlength="80" autocomplete="country-name"></div>
         <div class="vjm-field"><label for="vjm-buyer-city">City / town *</label><input id="vjm-buyer-city" name="city" required maxlength="80" autocomplete="address-level2"></div>
         <div class="vjm-field"><label for="vjm-buyer-postal">Postal code</label><input id="vjm-buyer-postal" name="postalCode" maxlength="30" autocomplete="postal-code"></div>
         <div class="vjm-field full"><label for="vjm-buyer-address">Full delivery address *</label><textarea id="vjm-buyer-address" name="address" required maxlength="300" autocomplete="street-address" placeholder="House number, street, area and any useful directions"></textarea></div>
         <div class="vjm-field full"><label for="vjm-buyer-note">Delivery notes (optional)</label><textarea id="vjm-buyer-note" name="deliveryNote" maxlength="300" placeholder="Landmark, preferred delivery time or other instructions"></textarea></div>
-        <div class="vjm-form-notice">Payment method: <strong>Cash on Delivery</strong>. Pay the seller when your order arrives. Online payment through Vijes is not active yet.</div>
+        <div class="vjm-form-notice">Payment method: <strong>Cash on Delivery</strong>. Pay the seller when your order arrives. Your delivery country must match your approximate network country and the product and seller country. Online payment through Vijes is not active yet.</div>
         <p id="vjm-checkout-error" class="vjm-checkout-error full" role="alert" hidden></p>
         <div class="vjm-form-submit"><button class="vjm-btn vjm-btn-outline" type="button" data-vjm-back-cart>Back to basket</button><button class="vjm-btn vjm-btn-primary" type="submit" id="vjm-place-order">Place order</button></div>
       </form>
