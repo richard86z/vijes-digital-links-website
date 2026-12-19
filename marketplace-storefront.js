@@ -116,6 +116,14 @@
       if (countryInput && !countryInput.value) countryInput.value = visitorLocation.countryName;
       if (cityInput && !cityInput.value && visitorLocation.city) cityInput.value = visitorLocation.city;
 
+      const localMarketOption = Array.from(locationSelect.options).find(function (option) {
+        return option.value.toLowerCase() === visitorLocation.countryName.toLowerCase();
+      });
+      if (localMarketOption) {
+        locationSelect.value = localMarketOption.value;
+        render();
+      }
+
       if (note) {
         note.textContent = 'Approximate network country detected: ' +
           (visitorLocation.city ? visitorLocation.city + ', ' : '') +
