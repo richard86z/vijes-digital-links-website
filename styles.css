@@ -277,3 +277,94 @@
 @media(max-width:700px) {
   .editorial-note,.resource-editorial-note { padding:17px 16px; }
 }
+
+
+/* Vijes Digital Links — subtle Christmas 2026 seasonal treatment */
+body.vdl-christmas-season {
+  background-image:
+    radial-gradient(ellipse at 8% 5%, rgba(202, 35, 48, .035), transparent 34%),
+    radial-gradient(ellipse at 94% 12%, rgba(35, 116, 77, .045), transparent 32%);
+}
+body.vdl-christmas-season::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: .28;
+  background-image:
+    radial-gradient(2px 2px at 18px 35px, #fff 98%, transparent),
+    radial-gradient(2px 2px at 88px 115px, #d8e8ff 98%, transparent),
+    radial-gradient(1.5px 1.5px at 155px 65px, #fff 98%, transparent),
+    radial-gradient(2px 2px at 225px 155px, #fff 98%, transparent);
+  background-size: 260px 210px;
+  animation: vdl-snow-drift 22s linear infinite;
+}
+body.vdl-christmas-season .site-header {
+  border-bottom-color: rgba(184, 55, 62, .18);
+  box-shadow: 0 2px 0 rgba(28, 104, 72, .045);
+}
+body.vdl-christmas-season .site-header::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 7.2%;
+  right: 7.2%;
+  height: 4px;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg,
+    #b8323c 0 12px, #d7b66f 12px 24px, #26764e 24px 36px, #f4e7c5 36px 48px);
+  opacity: .82;
+}
+.vdl-christmas-scene {
+  position: fixed;
+  z-index: 30;
+  right: 16px;
+  bottom: 96px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: calc(100vw - 24px);
+  padding: 9px 12px;
+  border: 1px solid rgba(194, 157, 91, .42);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 8px 28px rgba(16, 27, 53, .14);
+  color: #17233d;
+  font: 700 11px/1.2 'DM Sans', sans-serif;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+}
+.vdl-christmas-santa { font-size: 27px; line-height: 1; }
+.vdl-christmas-bell {
+  display: inline-block;
+  transform-origin: 50% 12%;
+  font-size: 23px;
+  animation: vdl-bell-swing 1.35s ease-in-out infinite;
+}
+.vdl-christmas-gifts { font-size: 19px; white-space: nowrap; }
+.vdl-christmas-greeting { color: #9b2834; white-space: nowrap; letter-spacing: .1px; }
+@keyframes vdl-bell-swing {
+  0%, 100% { transform: rotate(-24deg); }
+  50% { transform: rotate(24deg); }
+}
+@keyframes vdl-snow-drift {
+  from { background-position: 0 -210px, 0 -210px, 0 -210px, 0 -210px; }
+  to { background-position: 0 420px, 0 420px, 0 420px, 0 420px; }
+}
+@media (max-width: 600px) {
+  .vdl-christmas-scene { right: 10px; bottom: 82px; gap: 5px; padding: 7px 9px; }
+  .vdl-christmas-santa { font-size: 23px; }
+  .vdl-christmas-bell { font-size: 20px; }
+  .vdl-christmas-gifts { font-size: 16px; }
+  .vdl-christmas-greeting { font-size: 10px; }
+  body.vdl-christmas-season .site-header::after { left: 5%; right: 5%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.vdl-christmas-season::before,
+  .vdl-christmas-bell { animation: none !important; }
+}
+@media print {
+  body.vdl-christmas-season::before,
+  .vdl-christmas-scene { display: none !important; }
+}
