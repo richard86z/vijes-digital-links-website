@@ -1,6 +1,21 @@
 /* Accessible, shared Vijes Digital Links hamburger navigation. */
 (function () {
   'use strict';
+  // Seasonal Christmas decoration: Santa, a swinging bell and wrapped gifts.
+  if (!document.querySelector('.vdl-christmas-scene')) {
+    document.body.classList.add('vdl-christmas-season');
+    var christmasScene = document.createElement('div');
+    christmasScene.className = 'vdl-christmas-scene';
+    christmasScene.setAttribute('role', 'img');
+    christmasScene.setAttribute('aria-label', 'Merry Christmas: Santa swinging a bell beside wrapped gifts');
+    christmasScene.innerHTML =
+      '<span class="vdl-christmas-santa" aria-hidden="true">🎅</span>' +
+      '<span class="vdl-christmas-bell" aria-hidden="true">🔔</span>' +
+      '<span class="vdl-christmas-gifts" aria-hidden="true">🎁🎁</span>' +
+      '<span class="vdl-christmas-greeting">Merry Christmas</span>';
+    document.body.appendChild(christmasScene);
+  }
+
   var header = document.querySelector('.site-header');
   if (!header || header.dataset.sharedMenuReady === 'true') return;
 
